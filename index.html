@@ -1,28 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-		<title>Recipes</title>
-	</head>
-	<body>
-		<div class="main-page">
-      <h1>Dish Categories</h1>
-      <ul class="categories"> 
-        <li class="breakfast">
-          <a href="./categories/breakfast.html"><img src="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F43%2F2022%2F03%2F08%2F7016-french-toast-mfs-011.jpg" alt="breakfast-french-toast"></a>
-          <a href="./categories/breakfast.html">Breakfast/Brunch</a>
-        </li>
-        <li class="main-dish">
-          <a href="./categories/maindishes.html"><img src="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F43%2F2022%2F04%2F26%2F19344_homemade-lasagna_Rita2-1x1-1.jpg" alt="main-dish-lasagna"></a>
-          <a href="./categories/maindishes.html">Main Dishes</a>
-        </li>
-        <li class="dessert">
-          <a href="./categories/desserts.html"><img src="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F43%2F2021%2F11%2F01%2F3779973_original.jpg" alt="dessert-oatmeal-cookies"></a>
-          <a href="./categories/desserts.html">Desserts</a>
-        </li>
-      </ul>
-    </div>
-	</body>
+    <script src="./i18n.js" defer></script>
+    <script src="./app.js" defer></script>
+    <title>Recipes</title>
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="site-header"></div>
+
+    <main id="main-content" class="container">
+      <section aria-labelledby="categories-heading">
+        <div class="page-header">
+          <h1 id="categories-heading">Dish Categories</h1>
+          <p id="categories-subtitle" class="page-subtitle"></p>
+        </div>
+        <ul id="categories-grid" class="card-grid"></ul>
+      </section>
+
+      <section class="all-recipes-section" aria-labelledby="all-recipes-heading">
+        <div class="page-header">
+          <h2 id="all-recipes-heading">All Recipes</h2>
+          <p id="all-recipes-subtitle" class="page-subtitle"></p>
+        </div>
+
+        <div class="search-controls">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="recipe-search"
+              class="search-input"
+              type="search"
+              placeholder="Search recipes or ingredients..."
+              autocomplete="off"
+            >
+          </div>
+          <div id="filter-pills" class="filter-pills" role="group" aria-label="Recipe filters"></div>
+        </div>
+
+        <p id="results-count" class="results-meta" aria-live="polite"></p>
+        <ul id="all-recipes-grid" class="card-grid"></ul>
+        <p id="empty-state" class="empty-state" hidden></p>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
 </html>
